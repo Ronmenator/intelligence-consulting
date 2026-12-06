@@ -176,10 +176,14 @@ p { color: var(--muted); }
   .chapter-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-.registration-banner { padding: clamp(1.25rem, 3vw, 2.25rem); margin-bottom: clamp(2rem, 4vw, 3rem); border: 1px solid #416685; border-radius: 1rem; background: linear-gradient(120deg, #132d49, #0b1a2b); text-align: center; }
+.registration-banner { padding: clamp(1.5rem, 3vw, 2.25rem); margin-bottom: clamp(2rem, 4vw, 3rem); border: 1px solid #e7d5a7; border-radius: 1rem; background: #e7d5a7; color: #0b1a2b; text-align: center; }
 .registration-banner h2 { max-width: none; font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.25; letter-spacing: -.025em; }
-.registration-banner p { margin: 1rem auto; max-width: 65ch; }
-.banner-cta { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; justify-content: center; text-align: center; min-height: 2.9rem; padding: .7rem 1.4rem; font-size: .9rem; }
+.registration-banner p { margin: 1rem auto; max-width: 65ch; color: #42536a; }
+.registration-banner .banner-eyebrow { margin-top: 0; color: #735821; font-size: .8rem; font-weight: 650; letter-spacing: .035em; }
+.registration-banner .banner-message { color: #0b1a2b; font-size: 1.1rem; font-weight: 650; }
+.registration-banner .banner-cta { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; justify-content: center; text-align: center; min-height: 3.1rem; padding: .8rem 1.1rem; font-size: .9rem; background: #0b1a2b; border-color: #0b1a2b; color: #ffffff; }
+.registration-banner .banner-cta:hover { background: #1b3b58; border-color: #1b3b58; }
+.registration-banner .banner-cta:focus-visible { outline: 3px solid #0b1a2b; outline-offset: 4px; }
 .registration-banner .banner-date { font-size: .875rem; margin-bottom: 0; }
 /* Keep enlarged text and narrow screens usable without horizontal scrolling. */
 h1, h2, h3, p, li, dd, a { overflow-wrap: anywhere; }
@@ -190,3 +194,11 @@ h1, h2, h3, p, li, dd, a { overflow-wrap: anywhere; }
   .hero-cta { gap: .6rem; padding-inline: .75rem; font-size: .875rem; }
   .webinar-facts > div { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
 }
+
+.intelligence-quote { margin-block: 0 clamp(2.9rem, 6.5vw, 5.7rem); padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 5vw, 4rem); border: 1px solid #274663; border-radius: .85rem; background: #0d2338; text-align: center; }
+.quote-mark { display: block; color: var(--gold); font: 700 3.5rem/1 Georgia, serif; height: 2.5rem; }
+.intelligence-quote blockquote { margin: 1rem auto; max-width: 55rem; }
+.intelligence-quote blockquote p { color: var(--text); margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.75rem); font-weight: 650; line-height: 1.45; text-wrap: balance; }
+.intelligence-quote figcaption::before { content: ''; display: block; width: 3rem; height: 2px; margin: 1.25rem auto 1rem; background: var(--gold); }
+.intelligence-quote figcaption strong { display: block; color: var(--gold); }
+.intelligence-quote figcaption span { display: block; margin-top: .6rem; color: var(--muted); font-size: .875rem; }
