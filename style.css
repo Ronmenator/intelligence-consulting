@@ -148,3 +148,19 @@ p { color: var(--muted); }
 }
 
 .webinar-topics-heading { margin: 0 0 .75rem; font-size: 1rem; }
+
+.next-chapter { border-top: 1px solid var(--line); }
+.next-chapter h2 { max-width: 30ch; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+.chapter-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 6.5rem); align-items: start; }
+.chapter-questions { list-style: none; padding: 0; margin: 0; }
+.chapter-questions li { position: relative; padding: 1rem 0 1rem 1.6rem; border-bottom: 1px solid var(--line); font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.5; }
+.chapter-questions li:first-child { padding-top: 0; }
+.chapter-questions li::before { content: ''; position: absolute; left: 0; top: 1.65rem; width: .4rem; height: .4rem; border-radius: 50%; background: var(--gold); }
+.chapter-questions li:first-child::before { top: .65rem; }
+.chapter-copy p { margin: 0 0 1.3rem; }
+.chapter-copy p:last-child { margin-bottom: 0; }
+.chapter-copy .chapter-lead { color: var(--text); font-size: 1.2rem; line-height: 1.6; }
+.chapter-highlight { border-left: 2px solid var(--gold); padding: .5rem 0 .5rem 1.2rem; color: var(--gold-light); font-size: 1.15rem; }
+@media (max-width: 880px) {
+  .chapter-grid { grid-template-columns: minmax(0, 1fr); }
+}
