@@ -123,28 +123,39 @@ p { color: var(--muted); }
 .webinar-topics li:first-child { border-top-color: var(--blue); }
 .webinar-registration {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
-  gap: clamp(1.5rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: center;
-  padding: clamp(1.25rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 3.5vw, 3rem);
   margin-bottom: clamp(2.5rem, 6vw, 5rem);
-  border: 1px solid #487497;
-  border-radius: .85rem;
+  border: 1px solid #365a78;
+  border-radius: 1.25rem;
   background: linear-gradient(120deg, #132d49, #0b1a2b);
+  box-shadow: 0 20px 60px #01071240;
 }
-.webinar-registration p { max-width: 42ch; }
+.registration-copy { max-width: 32rem; min-width: 0; }
+.registration-copy h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); line-height: 1.1; max-width: 21ch; }
+.registration-copy p { max-width: 45ch; margin: 1rem 0; }
+.registration-copy .registration-emphasis { color: var(--text); margin-block: 1.3rem; }
+.registration-cta { justify-content: center; text-align: center; padding: .9rem 1.15rem; font-size: .9rem; }
+.registration-copy .registration-confirmation { font-size: .8rem; line-height: 1.6; margin-top: .8rem; }
+.registration-copy .registration-welcome { font-size: .9rem; margin-bottom: .5rem; }
+.registration-copy .registration-brand { color: var(--gold-light); margin-top: 0; margin-bottom: 0; font-size: 1.05rem; }
+.webinar-details { min-width: 0; padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid #416685; border-top: 3px solid var(--gold); border-radius: .9rem; background: linear-gradient(145deg, #1b3b58, #10263d); box-shadow: 0 12px 32px #020b1840; }
+.webinar-details .kicker { font-size: .75rem; margin-bottom: .5rem; }
+.webinar-details h3 { margin: 0 0 1.4rem; font-size: 1.65rem; line-height: 1.2; letter-spacing: -.025em; }
 .webinar-facts { margin: 0; }
-.webinar-facts > div {
-  display: grid;
-  grid-template-columns: minmax(4.5rem, .4fr) minmax(0, 1fr);
-  gap: .65rem;
-  padding: .55rem 0;
-  border-top: 1px solid var(--line);
-}
-.webinar-facts dt { color: var(--blue); font-weight: 650; }
-.webinar-facts dd { margin: 0; }
-@media (max-width: 760px) {
+.webinar-facts > div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .75rem; padding: 1rem 0; border-top: 1px solid #3b5873; font-size: .95rem; }
+.webinar-facts dt { color: var(--muted); }
+.webinar-facts dd { margin: 0; font-weight: 600; }
+.webinar-facts .details-free { color: var(--gold-light); letter-spacing: .06em; }
+.details-cta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding: .8rem 1rem; border: 1px solid #b58e4d; border-radius: .45rem; color: var(--gold-light); font-weight: 700; text-decoration: none; }
+.details-cta:hover { background: #f4bf5415; border-color: var(--gold-light); }
+@media (max-width: 880px) {
   .webinar-registration { grid-template-columns: minmax(0, 1fr); }
+  .registration-copy { max-width: none; }
+  .registration-copy h2 { max-width: 25ch; }
+  .registration-copy p { max-width: 58ch; }
 }
 
 .webinar-topics-heading { margin: 0 0 .75rem; font-size: 1rem; }
@@ -163,4 +174,19 @@ p { color: var(--muted); }
 .chapter-highlight { border-left: 2px solid var(--gold); padding: .5rem 0 .5rem 1.2rem; color: var(--gold-light); font-size: 1.15rem; }
 @media (max-width: 880px) {
   .chapter-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.registration-banner { padding: clamp(1.25rem, 3vw, 2.25rem); margin-bottom: clamp(2rem, 4vw, 3rem); border: 1px solid #416685; border-radius: 1rem; background: linear-gradient(120deg, #132d49, #0b1a2b); text-align: center; }
+.registration-banner h2 { max-width: none; font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.25; letter-spacing: -.025em; }
+.registration-banner p { margin: 1rem auto; max-width: 65ch; }
+.banner-cta { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; justify-content: center; text-align: center; min-height: 2.9rem; padding: .7rem 1.4rem; font-size: .9rem; }
+.registration-banner .banner-date { font-size: .875rem; margin-bottom: 0; }
+/* Keep enlarged text and narrow screens usable without horizontal scrolling. */
+h1, h2, h3, p, li, dd, a { overflow-wrap: anywhere; }
+.button { max-width: 100%; text-align: center; }
+.top nav a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 520px) {
+  .hero-cta, .registration-cta { width: 100%; }
+  .hero-cta { gap: .6rem; padding-inline: .75rem; font-size: .875rem; }
+  .webinar-facts > div { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
 }
