@@ -15,6 +15,78 @@
   <meta property="og:image:height" content="1312">
   <meta property="og:image:alt" content="Ronnie Barnard’s free live Intelligence Consulting webclass: turn your experience into your next business opportunity. December 17, 2026 at 2 PM CST.">
   <link rel="stylesheet" href="./style.css">
+  <!-- Meta Pixel: only load after advertising consent. -->
+  <style>
+    #ad-consent[hidden], #ad-cookie-settings[hidden] { display: none }
+    #ad-consent { position: fixed; z-index: 100; inset: auto 1rem 1rem auto; max-width: min(24rem, calc(100% - 2rem)); max-height: 60vh; overflow: auto; box-sizing: border-box; padding: 1rem; border-radius: .7rem; background: #fff; color: #172236; border: 1px solid #64748b; box-shadow: 0 8px 32px #0f172a33; font: 1rem/1.45 system-ui, sans-serif }
+    #ad-consent p { margin: .4rem 0 .75rem }
+    #ad-consent a { color: #163c70; text-decoration: underline }
+    #ad-consent button, #ad-cookie-settings { font: inherit; color: #172236; background: #fff; border: 1px solid #64748b; border-radius: .4rem; padding: .45rem .65rem; cursor: pointer }
+    #ad-consent .ad-consent-actions { display: flex; flex-wrap: wrap; gap: .5rem }
+    .ad-cookie-footer { padding-block: 1rem; text-align: center }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var key = 'ait-webinar-ad-consent-v1';
+      var pixelId = '1117668584641293';
+      var panel = document.getElementById('ad-consent');
+      var settings = document.getElementById('ad-cookie-settings');
+      var allow = document.getElementById('ad-allow');
+      var decline = document.getElementById('ad-decline');
+      var initialized = false;
+      var saved = null;
+      if (navigator.globalPrivacyControl === true) return;
+      try { saved = localStorage.getItem(key); } catch (error) {}
+
+      function startPixel() {
+        if (initialized) { window.fbq('consent', 'grant'); return; }
+        if (!window.fbq) {
+          var fbq = window.fbq = function () {
+            if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+            else fbq.queue.push(arguments);
+          };
+          window._fbq = fbq;
+          fbq.push = fbq;
+          fbq.loaded = true;
+          fbq.version = '2.0';
+          fbq.queue = [];
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+          document.head.appendChild(script);
+        }
+        initialized = true;
+        window.fbq('consent', 'grant');
+        window.fbq('set', 'autoConfig', false, pixelId);
+        window.fbq('init', pixelId);
+        window.fbq('track', 'PageView');
+      }
+
+      function saveChoice(choice) {
+        try { localStorage.setItem(key, choice); } catch (error) {}
+        panel.hidden = true;
+        settings.setAttribute('aria-expanded', 'false');
+        settings.focus({preventScroll: true});
+        if (choice === 'allow') startPixel();
+        else if (initialized) window.fbq('consent', 'revoke');
+      }
+
+      settings.hidden = false;
+      settings.addEventListener('click', function () {
+        panel.hidden = !panel.hidden;
+        settings.setAttribute('aria-expanded', String(!panel.hidden));
+        if (!panel.hidden) decline.focus();
+      });
+      allow.addEventListener('click', function () { saveChoice('allow'); });
+      decline.addEventListener('click', function () { saveChoice('decline'); });
+
+      if (saved === 'allow') startPixel();
+      else if (saved !== 'decline') {
+        panel.hidden = false;
+        settings.setAttribute('aria-expanded', 'true');
+      }
+    });
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -136,5 +208,16 @@
       </aside>
     </section>
   </main>
+  <footer class="wrap ad-cookie-footer">
+    <button type="button" id="ad-cookie-settings" aria-controls="ad-consent" aria-expanded="false" hidden>Cookie settings</button>
+  </footer>
+  <section id="ad-consent" aria-labelledby="ad-consent-title" hidden>
+    <strong id="ad-consent-title">Advertising cookies</strong>
+    <p>With your permission, Meta receives information about your visit so we can measure our Facebook ads. Your choice won’t affect webinar registration. <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta Privacy Policy</a></p>
+    <div class="ad-consent-actions">
+      <button type="button" id="ad-decline">Reject</button>
+      <button type="button" id="ad-allow">Allow</button>
+    </div>
+  </section>
 </body>
 </html>
