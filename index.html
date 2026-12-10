@@ -34,11 +34,13 @@
       var allow = document.getElementById('ad-allow');
       var decline = document.getElementById('ad-decline');
       var initialized = false;
+      var advertisingAllowed = false;
       var saved = null;
       if (navigator.globalPrivacyControl === true) return;
       try { saved = localStorage.getItem(key); } catch (error) {}
 
       function startPixel() {
+        advertisingAllowed = true;
         if (initialized) { window.fbq('consent', 'grant'); return; }
         if (!window.fbq) {
           var fbq = window.fbq = function () {
@@ -68,7 +70,10 @@
         settings.setAttribute('aria-expanded', 'false');
         settings.focus({preventScroll: true});
         if (choice === 'allow') startPixel();
-        else if (initialized) window.fbq('consent', 'revoke');
+        else {
+          advertisingAllowed = false;
+          if (initialized) window.fbq('consent', 'revoke');
+        }
       }
 
       settings.hidden = false;
@@ -79,6 +84,19 @@
       });
       allow.addEventListener('click', function () { saveChoice('allow'); });
       decline.addEventListener('click', function () { saveChoice('decline'); });
+
+      // This records an outbound click, not a completed Zoom registration.
+      document.querySelectorAll('a[href^="https://ronniebarnard.zoom.us/meeting/register/"]').forEach(function (link) {
+        function trackRegistrationClick(event) {
+          if (advertisingAllowed && !event.defaultPrevented) {
+            window.fbq('trackSingleCustom', pixelId, 'WebinarRegistrationClick');
+          }
+        }
+        link.addEventListener('click', trackRegistrationClick);
+        link.addEventListener('auxclick', function (event) {
+          if (event.button === 1) trackRegistrationClick(event);
+        });
+      });
 
       if (saved === 'allow') startPixel();
       else if (saved !== 'decline') {
