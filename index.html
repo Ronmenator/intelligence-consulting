@@ -3,17 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Become a High-Value Intelligence Consultant | Ronnie Barnard</title>
-  <meta name="description" content="See how Intelligence Consulting makes business know-how easier to use and how your experience could become a consulting offer. Join Ronnie Barnard’s free live webclass on December 17, 2026.">
+  <title>Intelligence Consulting — Webinar replay with Ronnie Barnard</title>
+  <meta name="description" content="Watch Ronnie Barnard’s Intelligence Consulting webinar and explore the 12-week live masterclass.">
+  <link rel="canonical" href="https://intelligence.aitodayconsulting.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://intelligence.aitodayconsulting.com/">
-  <meta property="og:title" content="Turn Your Professional Experience Into a Consulting Offer">
-  <meta property="og:description" content="See how Intelligence Consulting makes business know-how easier to use—and how your experience could become a consulting offer. Free live webclass with Ronnie Barnard, December 17, 2026.">
-  <meta property="og:image" content="https://intelligence.aitodayconsulting.com/images/intelligence-consulting-link.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Free live Intelligence Consulting webclass with Ronnie Barnard">
+  <meta property="og:title" content="Intelligence Consulting | Webinar replay with Ronnie Barnard">
+  <meta property="og:description" content="Watch the replay and choose your Intelligence Consulting Masterclass program.">
+  <meta property="og:image" content="https://intelligence.aitodayconsulting.com/replay/summit.webp">
+  <meta property="og:image:alt" content="A golden trail leads to a sunlit mountain summit.">
   <link rel="stylesheet" href="./style.css">
   <!-- Meta Pixel: only load after advertising consent. -->
   <style>
@@ -36,7 +34,7 @@
       var initialized = false;
       var advertisingAllowed = false;
       var saved = null;
-      if (navigator.globalPrivacyControl === true) return;
+      if (location.origin !== 'https://intelligence.aitodayconsulting.com' || navigator.globalPrivacyControl === true) return;
       try { saved = localStorage.getItem(key); } catch (error) {}
 
       function startPixel() {
@@ -85,19 +83,6 @@
       allow.addEventListener('click', function () { saveChoice('allow'); });
       decline.addEventListener('click', function () { saveChoice('decline'); });
 
-      // This records an outbound click, not a completed Zoom registration.
-      document.querySelectorAll('a[href^="https://ronniebarnard.zoom.us/meeting/register/"]').forEach(function (link) {
-        function trackRegistrationClick(event) {
-          if (advertisingAllowed && !event.defaultPrevented) {
-            window.fbq('trackSingleCustom', pixelId, 'WebinarRegistrationClick');
-          }
-        }
-        link.addEventListener('click', trackRegistrationClick);
-        link.addEventListener('auxclick', function (event) {
-          if (event.button === 1) trackRegistrationClick(event);
-        });
-      });
-
       if (saved === 'allow') startPixel();
       else if (saved !== 'decline') {
         panel.hidden = false;
@@ -107,106 +92,119 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="top wrap">
-    <a class="brand" href="#main"><img src="images/ai-today-consulting.webp" width="176" height="66" alt="AI Today Consulting"></a>
-    <nav aria-label="Main"><a href="#agenda-title">What you'll learn</a><a class="header-cta" href="https://ronniebarnard.zoom.us/meeting/register/YzzFfBbvSQeYAWn6H4Cp-w">Save My Free Seat</a></nav>
+  <header>
+    <img src="./replay/consulting-lockup.webp" width="640" height="240" alt="AI Today Consulting">
+    <a href="#programs">View enrollment options <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
   </header>
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="title">
-      <div class="hero-copy">
-        <p class="kicker">Free live webclass with Ronnie Barnard</p>
-        <h1 id="title">Turn Your Professional Experience Into a Consulting Offer</h1>
-        <p class="intro">See how to spot valuable know-how inside a business and use your own industry experience to build a service around it. No technical background or prior consulting experience needed.</p>
-        <p class="hero-date"><strong><time datetime="2026-12-17T14:00:00-06:00">Thursday, December 17, 2026 · 2:00–3:30 p.m. Central</time> · Live on Zoom</strong></p>
-        <a class="button hero-cta" href="https://ronniebarnard.zoom.us/meeting/register/YzzFfBbvSQeYAWn6H4Cp-w">Save My Free Seat</a>
-        <p class="hero-note">Can’t join live? Register and we’ll send you the replay.</p>
-        <p class="hero-credibility">Led by Ronnie Barnard · 30+ years of international business &amp; technology experience</p>
-      </div>
-      <figure class="hero-portrait">
-        <img src="images/ronnie-barnard-hero.png" width="1024" height="1536" alt="Ronnie Barnard, your live webclass host">
-      </figure>
-    </section>
-    <section class="wrap consulting-explainer" aria-labelledby="consulting-title">
-      <p class="kicker">What is Intelligence Consulting?</p>
-      <h2 id="consulting-title">Make business know-how easier to use.</h2>
-      <p>Every business has people who know how to spot a problem early, handle a tricky customer request, or make a decision others would escalate. Intelligence Consulting helps businesses make that know-how easier for others to use. In this webclass, Ronnie will show you what that looks like in a real business and how your own industry experience could become the basis for this kind of work.</p>
-    </section>
-    <section class="wrap zone takeaways" aria-labelledby="agenda-title">
-      <h2 id="agenda-title">What you’ll learn</h2>
-      <ul class="takeaway-list">
-        <li>Spot where a business depends on one or two people’s judgment and experience.</li>
-        <li>See what an Intelligence Consulting engagement looks like in practice.</li>
-        <li>Explore how to turn your own experience into a consulting offer and start a conversation with a potential client.</li>
-      </ul>
-      <p class="business-owner-note">Already run or lead a business? You’ll also see where this could help your own team.</p>
-    </section>
-    <section class="wrap case-teaser" aria-labelledby="case-title">
-      <p class="kicker">Inside the webclass</p>
-      <h2 id="case-title">See the opportunity in a real business.</h2>
-      <p>Ronnie will share how a UK property investment group put its team’s expertise to work across the business.</p>
-      <a class="button case-cta" href="https://ronniebarnard.zoom.us/meeting/register/YzzFfBbvSQeYAWn6H4Cp-w">Save My Free Seat</a>
-    </section>
-    <section class="wrap host-credibility" aria-labelledby="host-title">
-      <div>
-        <p class="kicker">Meet your host</p>
-        <h2 id="host-title">Learn with Ronnie Barnard.</h2>
-        <p class="host-role">Technology Strategist &amp; Executive Advisor</p>
-      </div>
-      <div class="host-experience">
-        <ul class="experience-facts" aria-label="Ronnie's experience">
-          <li><strong>30+ years</strong><span>International business &amp; technology experience</span></li>
-          <li><strong>Four continents</strong><span>A global business perspective</span></li>
-        </ul>
-        <p>With over three decades of experience across four continents, Ronnie Barnard combines executive leadership, business strategy and technology expertise to help businesses unlock their unique intelligence and translate it into measurable business value.</p>
-        <p>In this webclass, he’ll bring that perspective to a practical question: how could your own professional experience become a consulting service?</p>
+  <main>
+    <section id="replay" class="screen" aria-labelledby="talk">
+      <video src="https://intelligence-consulting-replay.ronniebarnard.chatgpt.site/webinar.mp4" aria-label="Intelligence Consulting webinar with Ronnie Barnard" preload="none" playsinline controls></video>
+      <div class="cover">
+        <h1 id="talk">Intelligence<br>Consulting</h1>
+        <p>with Ronnie Barnard</p>
+        <button id="play" type="button">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M19 14.5q0-1.3 1.2-.6l15 9.4q1.1.7 0 1.4l-15 9.4q-1.2.7-1.2-.6Z"/></svg>
+          Watch replay <span>1:11:34</span>
+        </button>
+        <small role="status"></small>
       </div>
     </section>
-    <figure class="wrap intelligence-quote">
-      <span class="quote-mark" aria-hidden="true">“</span>
-      <blockquote>
-        <p>AI gives everyone access to general intelligence. The real opportunity lies in amplifying the unique intelligence that makes every business exceptional.</p>
-      </blockquote>
-      <figcaption>
-        <strong>Ronnie Barnard</strong>
-        <span>Technology Strategist &amp; Executive Advisor</span>
-      </figcaption>
-    </figure>
-    <section class="wrap registration-banner" aria-labelledby="explore-title">
-      <p class="banner-eyebrow">YOUR NEXT PROFESSIONAL OPPORTUNITY</p>
-      <h2 id="explore-title">You May Already Have What It Takes.</h2>
-      <p class="banner-support">Your knowledge. Your experience. Your expertise.</p>
-      <p class="banner-message">Discover how to turn them into your next business opportunity.</p>
-      <a class="button banner-cta" href="https://ronniebarnard.zoom.us/meeting/register/YzzFfBbvSQeYAWn6H4Cp-w">Save My Free Seat</a>
-      <p class="banner-date"><time datetime="2026-12-17T14:00:00-06:00">December 17, 2026 · 2:00–3:30 p.m. Central</time> · Live on Zoom</p>
-    </section>
-    <section class="wrap webinar-registration" id="webinar" aria-labelledby="webinar-title">
-      <div class="registration-copy">
-        <h2 id="webinar-title">You don't need to start over to start something new.</h2>
-        <p>Your existing knowledge, skills and professional experience could be the foundation of your next business opportunity.</p>
-        <p>Join Ronnie Barnard for our FREE LIVE Intelligence Consulting Webclass and discover what's possible.</p>
-        <p class="registration-emphasis"><strong>Bring your experience, your curiosity and an open mind.</strong></p>
-        <a class="button registration-cta" href="https://ronniebarnard.zoom.us/meeting/register/YzzFfBbvSQeYAWn6H4Cp-w">Save My Free Seat</a>
-        <p class="registration-confirmation">After registering, you will receive a confirmation email directly from Zoom with your unique access link.</p>
-        <p class="registration-welcome">We look forward to seeing you live!</p>
-        <p class="registration-brand"><strong>Turn What You Know Into What's Next.</strong></p>
+    <section id="programs" aria-labelledby="course">
+      <h2 id="course">Intelligence Consulting Masterclass</h2>
+      <div class="schedule">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>Starts <time datetime="2027-01-26">January 26, 2027</time></span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12 weeks · 24 live sessions</span>
       </div>
-      <aside class="webinar-details" aria-labelledby="details-title">
-        <p class="kicker">FREE LIVE WEBCLASS</p>
-        <h3 id="details-title">Webinar Details</h3>
-        <dl class="webinar-facts">
-            <div><dt>Date</dt><dd>Thursday, December 17, 2026</dd></div>
-            <div><dt>Time</dt><dd><time datetime="2026-12-17T14:00:00-06:00">2:00–3:30 p.m. Central</time></dd></div>
-            <div><dt>Duration</dt><dd>Approximately 90 minutes</dd></div>
-            <div><dt>Location</dt><dd>Live on Zoom</dd></div>
-            <div><dt>Investment</dt><dd class="details-free">FREE</dd></div>
-        </dl>
-        <a class="details-cta" href="https://ronniebarnard.zoom.us/meeting/register/YzzFfBbvSQeYAWn6H4Cp-w">Save My Free Seat</a>
-      </aside>
+<div class="offers">
+<article class="offer-card professional" aria-labelledby="name-professional">
+<h3 id="name-professional">Professional</h3>
+<p class="offer-description">Develop your consulting capabilities and build your business.</p>
+<div class="tuition">
+<p>Introductory cohort tuition</p>
+<strong class="price">$997</strong>
+<p>USD + applicable taxes</p>
+</div>
+<form class="enrollment-form" data-tier="professional" action="https://aitoday.academy/webinar/checkout" method="post" autocomplete="off">
+<input type="hidden" name="tier" value="professional">
+<fieldset>
+<legend class="sr">Payment options for Professional</legend>
+<label>
+<input type="radio" name="option" value="purchase" checked> <span>Pay in full <span aria-hidden="true">·</span> $997</span>
+</label>
+<label>
+<input type="radio" name="option" value="plan"> <span>3 monthly payments</span>
+</label>
+</fieldset>
+<p class="terms">$332.34 today, then $332.33 each month for two months.</p>
+<button class="enroll" type="submit">Enroll in Professional</button>
+</form>
+<details class="inclusions">
+<summary>View what’s included<span class="sr"> in Professional</span>
+</summary>
+<div class="feature-list">
+<ul>
+<li><span aria-hidden="true">✓</span>12 weeks of live training · 24 sessions · 36 hours</li>
+<li><span aria-hidden="true">✓</span>Training recordings</li>
+<li><span aria-hidden="true">✓</span>Personal Brain Builder</li>
+<li><span aria-hidden="true">✓</span>Intelligence Consulting methodology</li>
+<li><span aria-hidden="true">✓</span>Consulting business blueprint</li>
+<li><span aria-hidden="true">✓</span>Consulting templates and toolkit</li>
+<li><span aria-hidden="true">✓</span>Client acquisition system</li>
+<li><span aria-hidden="true">✓</span>Business launch roadmap</li>
+</ul>
+</div>
+</details>
+</article>
+<article class="offer-card accelerator" aria-labelledby="name-accelerator">
+<h3 id="name-accelerator">Accelerator</h3>
+<p class="offer-description">Launch with additional resources and personalized support.</p>
+<div class="tuition">
+<p>Introductory cohort tuition</p>
+<strong class="price">$1,997</strong>
+<p>USD + applicable taxes</p>
+</div>
+<form class="enrollment-form" data-tier="accelerator" action="https://aitoday.academy/webinar/checkout" method="post" autocomplete="off">
+<input type="hidden" name="tier" value="accelerator">
+<fieldset>
+<legend class="sr">Payment options for Accelerator</legend>
+<label>
+<input type="radio" name="option" value="purchase" checked> <span>Pay in full <span aria-hidden="true">·</span> $1,997</span>
+</label>
+<label>
+<input type="radio" name="option" value="plan"> <span>3 monthly payments</span>
+</label>
+</fieldset>
+<p class="terms">$665.67 today, $665.67 in one month and $665.66 in two months.</p>
+<button class="enroll" type="submit">Enroll in Accelerator</button>
+</form>
+<details class="inclusions">
+<summary>View what’s included<span class="sr"> in Accelerator</span>
+</summary>
+<div class="feature-list">
+<ul>
+<li><span aria-hidden="true">✓</span>12 weeks of live training · 24 sessions · 36 hours</li>
+<li><span aria-hidden="true">✓</span>Training recordings</li>
+<li><span aria-hidden="true">✓</span>Personal Brain Builder</li>
+<li><span aria-hidden="true">✓</span>Intelligence Consulting methodology</li>
+<li><span aria-hidden="true">✓</span>Consulting business blueprint</li>
+<li><span aria-hidden="true">✓</span>Consulting templates and toolkit</li>
+<li><span aria-hidden="true">✓</span>Client acquisition system</li>
+<li><span aria-hidden="true">✓</span>Business launch roadmap</li>
+<li><span aria-hidden="true">✓</span>Done-for-you online brand package</li>
+<li><span aria-hidden="true">✓</span>LinkedIn profile review</li>
+<li><span aria-hidden="true">✓</span>Intelligence Consulting sales pitch</li>
+<li><span aria-hidden="true">✓</span>2 private coaching sessions with Ronnie</li>
+</ul>
+</div>
+</details>
+</article>
+</div>
+<p role="status" id="preview-note" tabindex="-1"></p>
+<p class="same-tuition">Same tuition whether you pay in full or in installments.</p>
     </section>
   </main>
-  <footer class="wrap ad-cookie-footer">
-    <button type="button" id="ad-cookie-settings" aria-controls="ad-consent" aria-expanded="false" hidden>Cookie settings</button>
+  <footer><a href="mailto:info@aitodayconsulting.com">Contact support</a><a href="#replay">Back to replay ↑</a>
+<button type="button" id="ad-cookie-settings" aria-controls="ad-consent" aria-expanded="false" hidden>Cookie settings</button>
   </footer>
   <section id="ad-consent" aria-labelledby="ad-consent-title" hidden>
     <strong id="ad-consent-title">Cookie preferences</strong>
@@ -216,5 +214,52 @@
       <button type="button" id="ad-allow">Allow</button>
     </div>
   </section>
+  <script>
+    const live = location.origin === 'https://intelligence.aitodayconsulting.com';
+    const video = document.querySelector('video');
+    const cover = document.querySelector('.cover');
+    const play = document.querySelector('#play');
+    const statusText = cover.querySelector('small');
+    function unavailable() {
+      cover.hidden = false;
+      statusText.textContent = 'The replay is currently unavailable. Please try again later.';
+    }
+    video.addEventListener('error', unavailable);
+    play.addEventListener('click', async () => {
+      statusText.textContent = '';
+      cover.hidden = true;
+      video.focus({preventScroll:true});
+      try {
+        await video.play();
+      } catch (error) {
+        if (error.name !== 'AbortError') unavailable();
+      }
+    });
+  </script>
+  <script>
+
+for (const form of document.querySelectorAll(".enrollment-form")) {
+  const attempts = new Map();
+  form.addEventListener("submit", event => {
+    if (!live) {
+      event.preventDefault();
+      const status = document.querySelector('#preview-note');
+      status.textContent = "Preview only. No payment was submitted.";
+      status.focus();
+      return;
+    }
+    const option = new FormData(form).get("option");
+    if (!attempts.has(option)) attempts.set(option, crypto.randomUUID());
+    let order = form.querySelector("[name=order]");
+    if (!order) {
+      order = document.createElement("input");
+      order.type = "hidden";
+      order.name = "order";
+      form.append(order);
+    }
+    order.value = attempts.get(option);
+  });
+}
+  </script>
 </body>
 </html>

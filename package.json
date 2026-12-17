@@ -1,0 +1,9 @@
+{
+  "name": "intelligence-consulting",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/pages.test.mjs",
+    "preview": "node preview.mjs",
+    "check:video": "node tests/video.mjs"
+  }
+}
