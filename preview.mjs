@@ -5,6 +5,7 @@ const pages = new Map([
   ['/','text/html; charset=utf-8'],
   ['/style.css','text/css; charset=utf-8'],
   ['/replay/summit.webp','image/webp'],
+  ['/images/ronnie-barnard-hero.png','image/png'],
   ['/replay/consulting-lockup.webp','image/webp']
 ]);
 const size=statSync(file,{throwIfNoEntry:false})?.size;

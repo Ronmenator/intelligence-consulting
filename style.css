@@ -90,3 +90,21 @@ video:focus-visible { outline-offset:-4px }
 footer { gap:12px; flex-wrap:wrap }
 #ad-cookie-settings { color:var(--muted); background:none; border:0; text-decoration:underline; padding:0 }
 #preview-note:not(:empty) { margin-top:18px; color:var(--gold) }
+
+.meet-host{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:clamp(24px,5vw,56px);align-items:center;text-align:left;margin:36px 0 42px;padding-top:36px;border-top:1px solid #2b4157;color:#f5f7fc}.host-photo{height:360px;overflow:hidden;border:1px solid #365875;border-radius:14px;background:radial-gradient(ellipse at center,#214c6c,#0b1a2b)}.host-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}.host-eyebrow{color:#ffca63;font-size:.875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}.host-bio h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8px}.host-role{color:#ffca63;margin:0 0 20px}.host-bio>p:not(.host-eyebrow):not(.host-role){color:#b5c8de;margin:16px 0 0;line-height:1.65}.host-facts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.host-facts p{margin:0;padding:14px;border:1px solid #2b4157;border-radius:9px;background:#0e1f33}.host-facts strong,.host-facts span{display:block}.host-facts strong{color:#ffca63;font-size:1.2rem}.host-facts span{color:#b5c8de;font-size:.875rem;line-height:1.5;margin-top:5px}.schedule-note{text-align:center;color:#b5c8de;margin:12px 0 24px;font-size:1rem}.enrollment-form label{min-height:44px}
+@media(max-width:680px){.meet-host{grid-template-columns:1fr;gap:24px;margin-top:28px}.host-photo{width:min(100%,280px);height:300px;margin:auto}.host-facts{gap:10px}.host-facts p{padding:12px}}
+
+.practice-outcomes { padding:clamp(24px,4vw,42px) 0 0; border-top:1px solid var(--line); margin-top:16px; }
+.practice-outcomes h2 { max-width:28ch; margin-bottom:20px; }
+.practice-outcomes>p:not(.host-eyebrow) { max-width:80ch; color:var(--muted); margin:18px 0; line-height:1.7; }
+.practice-skills { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:18px 0 24px; padding:0; border:0; }
+.practice-skills li { display:block; padding:16px 18px; border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:8px; background:#0e1f33; line-height:1.55; }
+.practice-outcomes .practice-goal { color:var(--paper); border-left:3px solid var(--gold); padding:12px 18px; background:#0e1f33; }
+.practice-outcomes .practice-responsibility { font-size:.875rem; line-height:1.6; }
+@media(max-width:680px) { .practice-skills { grid-template-columns:1fr; } }
+
+body > .practice-responsibility { color:var(--muted); font-size:.875rem; line-height:1.6; margin:0 0 24px; padding-top:16px; border-top:1px solid var(--line); }
+
+.cohort-pricing-notice { max-width:780px; margin:0 auto 24px; padding:16px 20px; border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:8px; background:#0e1f33; text-align:left; line-height:1.6; }
+.cohort-pricing-notice strong { display:block; color:var(--gold); margin-bottom:6px; }
+.cohort-pricing-notice span { display:block; color:var(--muted); }
